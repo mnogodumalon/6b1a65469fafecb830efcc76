@@ -23,6 +23,9 @@ const ToolsPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ defaul
 const FilesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.FilesPage })));
 const PublicPagesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.PublicPagesPage })));
 // <custom:imports>
+const IntentUmfrageAnlegenPage = lazy(() => import('@/pages/intents/UmfrageAnlegenPage'));
+import { DashboardSkeleton } from '@/components/DashboardStates';
+const IntentUmfrageAbschliessenPage = lazy(() => import('@/pages/intents/UmfrageAbschliessenPage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -118,6 +121,8 @@ export default function App() {
                 <Route path="dateien/:appId/:identifier" element={<FilesPage />} />
                 <Route path="oeffentliche-seiten" element={<PublicPagesPage />} />
                 {/* <custom:routes> */}
+                <Route path="intents/umfrage-anlegen" element={<Suspense fallback={<DashboardSkeleton />}><IntentUmfrageAnlegenPage /></Suspense>} />
+                <Route path="intents/umfrage-abschliessen" element={<Suspense fallback={<DashboardSkeleton />}><IntentUmfrageAbschliessenPage /></Suspense>} />
                 {/* </custom:routes> */}
                 {/* An unknown hash (a bookmark from before a rebuild renamed the
                     flows, a mistyped link) must not be a blank page. */}
