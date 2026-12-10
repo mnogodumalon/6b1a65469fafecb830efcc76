@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Du legst eine Umfrage mit Titel, Beschreibung und Ort an und trägst mehrere Terminvorschläge mit Beginn und Ende ein. Jede Umfrage hat einen eigenen Link und einen QR-Code, die du mit einem Klick kopierst beziehungsweise in einem eigenen Tab öffnest. Teilnehmende öffnen den Link ohne Anmeldung, sehen nur diese Umfrage als Tabelle mit allen bisherigen Antworten und tragen in der letzten Zeile Namen und Ja, Vielleicht oder Nein je Termin ein. Unter jedem Termin stehen die Anzahl Ja und Vielleicht, der Termin mit den meisten Ja ist hervorgehoben, und eine Zeile kommt nie doppelt an. Im Dashboard siehst du alle Antworten, legst den finalen Termin fest und schließt die Umfrage; danach zeigt die Seite den finalen Termin und die Tabelle, Abstimmen geht nicht mehr.",
+    "outside_users": [
+      {
+        "who": "Teilnehmende",
+        "does": "öffnen den Umfrage-Link, sehen die Tabelle und antworten je Termin mit Ja, Vielleicht oder Nein"
+      }
+    ],
+    "roles": [
+      "Organisator",
+      "Teilnehmende"
+    ],
+    "main_tasks": [
+      "Umfrage mit mehreren Terminvorschlägen anlegen",
+      "Link und QR-Code der Umfrage teilen",
+      "Antworten im Dashboard einsehen",
+      "Finalen Termin festlegen und Umfrage schließen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Organisator",
+        "role": "datenverarbeitung",
+        "apps": [
+          "umfragen",
+          "terminvorschlaege",
+          "antworten"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "umfrage-anlegen",
+      "label": {
+        "de": "Umfrage mit Terminen anlegen",
+        "en": "Create poll with dates"
+      },
+      "description": "Eine neue Umfrage mit Titel, Beschreibung und Ort anlegen und gleich mehrere Terminvorschläge mit Beginn und Ende eintragen.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "umfragen",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "titel": "user",
+            "beschreibung": "user",
+            "ort": "user",
+            "status": "fixed:offen"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        },
+        {
+          "entity": "terminvorschlaege",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "umfrage": "picked",
+            "beginn": "user",
+            "ende": "user"
+          },
+          "multiple": true,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `umfrage-anlegen` — Umfrage mit Terminen anlegen\nEine neue Umfrage mit Titel, Beschreibung und Ort anlegen und gleich mehrere Terminvorschläge mit Beginn und Ende eintragen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useUmfrageAnlegenFlow } from '@/lib/journey/flows/UmfrageAnlegen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: umfrage), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Titel, Beschreibung und Ort der Umfrage eingeben\n2. Mehrere Terminvorschläge mit Beginn und Ende erfassen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `umfragen`:\n    - `titel`: the user enters it (bind it through the layer: form.field/…)\n    - `beschreibung`: the user enters it (bind it through the layer: form.field/…)\n    - `ort`: the user enters it (bind it through the layer: form.field/…)\n    - `status`: fixed value `offen` — set it in the plan step's values, never ask\n- creates `terminvorschlaege` — SEVERAL per run: `flow.lists.terminvorschlaege` holds the entries (add/remove/edit), render the editor's fields inside `<ListEntries list={flow.lists.terminvorschlaege}>` on their own step; the plan creates one record per entry:\n    - `umfrage`: from the record the user picks in this flow\n    - `beginn`: the user enters it (bind it through the layer: form.field/…)\n    - `ende`: the user enters it (bind it through the layer: form.field/…)\n\n## Narrow these picks (the plan has no filter for them — J-3)\n- `umfrage` picks `umfragen`, but the plan calls 'status' its status field: pass `where: { umfrage: r => … }` to the hook so the step offers only the records that belong here (the open ones, the ones of the picked parent) — never every record of every state\n\n## Success page\n- shows: `umfragen.titel`, `umfragen.status`\n- next flows to offer: `umfrage-abschliessen`\n\n## Never write these — another flow or a tool owns them\n- `umfragen.finaler_termin` (owner: intent `umfrage-abschliessen`)\n"
+    },
+    {
+      "slug": "umfrage-abschliessen",
+      "label": {
+        "de": "Finalen Termin festlegen und Umfrage schließen",
+        "en": "Set final date and close poll"
+      },
+      "description": "Für eine offene Umfrage den finalen Termin wählen und die Umfrage schließen, danach ist Abstimmen nicht mehr möglich.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "umfragen",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "finaler_termin": "picked",
+            "status": "fixed:geschlossen"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `umfrage-abschliessen` — Finalen Termin festlegen und Umfrage schließen\nFür eine offene Umfrage den finalen Termin wählen und die Umfrage schließen, danach ist Abstimmen nicht mehr möglich.\n\n## Your hook — import it, never rebuild what it owns\n`import { useUmfrageAbschliessenFlow } from '@/lib/journey/flows/UmfrageAbschliessen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: finaler_termin), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `umfragen`: `{...flow.picks.umfragen.select} {...flow.pick('umfragen')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Offene Umfrage auswählen\n2. Finalen Termin aus den Terminvorschlägen dieser Umfrage wählen\n3. Umfrage schließen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `umfragen`:\n    - `finaler_termin`: from the record the user picks in this flow\n    - `status`: fixed value `geschlossen` — set it in the plan step's values, never ask\n\n## Reads\n- `umfragen` columns titel, ort, status\n- `terminvorschlaege` columns beginn, ende, umfrage\n\n## Success page\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Umfrage wieder öffnen“ sets status=offen\n- shows: `umfragen.finaler_termin`, `umfragen.status`\n\n## Never write these — another flow or a tool owns them\n- `umfragen.titel` (owner: intent `umfrage-anlegen`)\n- `umfragen.beschreibung` (owner: intent `umfrage-anlegen`)\n- `umfragen.ort` (owner: intent `umfrage-anlegen`)\n- `terminvorschlaege.umfrage` (owner: intent `umfrage-anlegen`)\n- `terminvorschlaege.beginn` (owner: intent `umfrage-anlegen`)\n- `terminvorschlaege.ende` (owner: intent `umfrage-anlegen`)\n"
+    }
+  ],
+  "public_pages": [
+    {
+      "slug": "termin-abstimmen",
+      "purpose": "Teilnehmende öffnen den Link einer Umfrage ohne Anmeldung und sehen nur diese eine Umfrage mit ihren Terminen. Die Tabelle zeigt oben die Termine und darunter die Namen aller bisherigen Teilnehmenden mit ihren Antworten. In der letzten Zeile tragen sie ihren Vor- und Nachnamen ein und wählen je Termin Ja, Vielleicht oder Nein. Ein Klick speichert die ganze Zeile, und sie erscheint sofort in der Tabelle. Unter jedem Termin steht die Anzahl Ja und Vielleicht, der Termin mit den meisten Ja ist hervorgehoben. Ist die Umfrage geschlossen, zeigt die Seite den finalen Termin und die Tabelle, abstimmen geht nicht mehr.",
+      "designed": true,
+      "view": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "umfragen",
+          "columns": [
+            "titel",
+            "beschreibung",
+            "ort",
+            "status",
+            "finaler_termin"
+          ],
+          "filter": null,
+          "max_records": null
+        },
+        {
+          "entity": "terminvorschlaege",
+          "columns": [
+            "beginn",
+            "ende",
+            "umfrage"
+          ],
+          "filter": null,
+          "max_records": null
+        },
+        {
+          "entity": "antworten",
+          "columns": [
+            "teilnehmer_vorname",
+            "teilnehmer_nachname",
+            "stimme",
+            "termin",
+            "umfrage"
+          ],
+          "filter": null,
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "antworten",
+          "fields": {
+            "teilnehmer_vorname": "user",
+            "teilnehmer_nachname": "user",
+            "stimme": "user",
+            "umfrage": "picked",
+            "termin": "picked"
+          },
+          "fixed": {},
+          "multiple": true,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": {
+        "name": "umfrage",
+        "entity": "umfragen",
+        "label_field": "titel"
+      },
+      "door_per_record": {
+        "entity": "umfragen",
+        "param": "tor",
+        "link_param": "umfrage",
+        "refs": {
+          "terminvorschlaege": "umfrage",
+          "antworten": "umfrage"
+        }
+      },
+      "vote": {
+        "option": {
+          "entity": "terminvorschlaege",
+          "parentRef": "umfrage",
+          "start": "beginn",
+          "end": "ende"
+        },
+        "answer": {
+          "entity": "antworten",
+          "optionRef": "termin",
+          "parentRef": "umfrage",
+          "choice": "stimme",
+          "names": [
+            "teilnehmer_vorname",
+            "teilnehmer_nachname"
+          ],
+          "fields": [
+            "teilnehmer_vorname",
+            "teilnehmer_nachname"
+          ],
+          "deviceField": null,
+          "keyField": null,
+          "listed": true
+        },
+        "yes": "ja",
+        "maybe": "vielleicht",
+        "parent": {
+          "entity": "umfragen",
+          "statusField": "status",
+          "closedValues": [
+            "geschlossen"
+          ],
+          "finalField": "finaler_termin"
+        }
+      },
+      "entry": null,
+      "brief": "# Public page `termin-abstimmen` — you draw its view\nTeilnehmende öffnen den Link einer Umfrage ohne Anmeldung und sehen nur diese eine Umfrage mit ihren Terminen. Die Tabelle zeigt oben die Termine und darunter die Namen aller bisherigen Teilnehmenden mit ihren Antworten. In der letzten Zeile tragen sie ihren Vor- und Nachnamen ein und wählen je Termin Ja, Vielleicht oder Nein. Ein Klick speichert die ganze Zeile, und sie erscheint sofort in der Tabelle. Unter jedem Termin steht die Anzahl Ja und Vielleicht, der Termin mit den meisten Ja ist hervorgehoben. Ist die Umfrage geschlossen, zeigt die Seite den finalen Termin und die Tabelle, abstimmen geht nicht mehr.\n\n## Your hook — everything the page DOES is in it\n`import { useTerminAbstimmenPage } from '@/lib/journey/pages/TerminAbstimmen';` then `const page = useTerminAbstimmenPage();` — reading the records, the visitor's input, the choices, the checks of the plan, the draft, the send and what was sent are GENERATED from the plan. You write ONLY how the page looks and what it says: `src/pages/public/TerminAbstimmenView.tsx` with `export default function TerminAbstimmenView()`. Nothing else, no surface fragment — the page's declaration comes from the plan.\n- The types: `.lane-context.md` → „Designed page hooks“ (`TerminAbstimmenPage` and the view models it returns).\n- The reference: `src/components/public/DesignedVote.tsx` draws the same hook today and stays the page when your view fails its gates. Read it for HOW each part is wired (which block, which prop); make the page better for this visitor and this purpose, never different in what it does.\n- `page.state`: loading · unavailable · missing-link (opened without its link) · empty · open · sent · closed — every state gets its own screen with a sentence for the visitor; `page.retry()` after unavailable.\n- `page.heading`, `page.lead` (the owner's words), `page.facts` (what the page says about its record) — and `page.vote` — the options, the counts, the visitor's answers and the send.\n\n## One record per link\n- The page opens as `#/public/termin-abstimmen?umfrage=<id>` and shows ONE `umfragen` record and what belongs to it — no search, no filter, no count over that one record; the record IS the page's subject. Where the purpose above speaks of all records, a search or filters, the link wins: the page shows what this one record holds (G5 on 0.0.670: a programme per event drew a search over one event).\n\n## Rules\n- Never `page.base.port`, never create/update/delete, never fetch, never `@/lib/publicClient`, never useStepForm/useJourneySubmit/useLiveList/useRecordSearch/usePublicPage — check-public refuses them next to the hook.\n- No checks of your own: the hook's send refuses what the plan forbids and names the reason; show it where the reference shows it. A rule from the purpose that the hook does not hold is NOT yours to add — say nothing about it.\n- Every control a thumb presses — button, chip, radio, checkbox, stepper, a map's own controls — has a label and a hit area of at least 44 × 44 px (`min-h-11 min-w-11`); a 28 px radio is a miss on a phone.\n- The words are in the app's language, short, for a visitor who sees this page once.\n- Last step: `node scripts/check-staging.mjs .public-staging/TerminAbstimmenView.tsx` must print `check-staging: OK`.\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "doppelte-antwort-entfernen",
+      "purpose": "Läuft beim Anlegen einer Antwort. Gibt es für dieselbe Umfrage, denselben Termin und denselben Vor- und Nachnamen schon eine frühere Antwort mit gleicher Stimme, wird die spätere Antwort gelöscht. Die frühere Antwort bleibt unverändert, abweichende Stimmen gelten als andere Personen und bleiben bestehen."
+    },
+    {
+      "id": "antwort-bei-geschlossener-umfrage-entfernen",
+      "purpose": "Läuft beim Anlegen einer Antwort. Ist die zugehörige Umfrage nicht mehr offen, wird die Antwort gelöscht, damit nach dem Schließen nichts mehr in die Tabelle kommt."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Ich sehe alle Antworten",
+      "feature": "list_page"
+    },
+    {
+      "wish": "Antworten je Umfrage zählen und auswerten",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {
+    "umfragen": {
+      "titel": "intent:umfrage-anlegen",
+      "beschreibung": "intent:umfrage-anlegen",
+      "ort": "intent:umfrage-anlegen",
+      "status": "intent:umfrage-abschliessen",
+      "finaler_termin": "intent:umfrage-abschliessen"
+    },
+    "terminvorschlaege": {
+      "umfrage": "intent:umfrage-anlegen",
+      "beginn": "intent:umfrage-anlegen",
+      "ende": "intent:umfrage-anlegen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Offene Umfragen mit Anzahl der Antworten",
+      "Antworten je Umfrage und Termin einsehen",
+      "Link kopieren und QR-Code öffnen je Umfrage",
+      "Finalen Termin festlegen und Umfrage schließen"
+    ],
+    "hints": [
+      "Der Termin mit den meisten Ja ist hervorgehoben",
+      "Geschlossene Umfragen zeigen den finalen Termin"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}
