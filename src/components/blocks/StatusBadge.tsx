@@ -1,40 +1,49 @@
+// Klar DS tones (0.0.685): each status pill is one of the design system's tones — the tokens change with the
+// scheme, so a pill reads right on a light and a dark page alike (the DS has no purple: a sent invitation is brand)
+const POSITIVE = 'bg-success/10 text-success border-success/30';
+const WARNING = 'bg-warning/10 text-warning border-warning/30';
+const DANGER = 'bg-destructive/10 text-destructive border-destructive/30';
+const INFO = 'bg-secondary text-info border-info-border';
+const BRAND = 'bg-accent text-accent-foreground border-primary/20';
+const NEUTRAL = 'bg-muted text-muted-foreground border-border';
+
 const STATUS_COLOR_MAP: Record<string, string> = {
   // Event status
-  in_planung: 'bg-blue-100 text-blue-700 border-blue-200',
-  einladungen_versendet: 'bg-purple-100 text-purple-700 border-purple-200',
-  bestaetigt: 'bg-green-100 text-green-700 border-green-200',
-  abgeschlossen: 'bg-slate-100 text-slate-600 border-slate-200',
-  abgesagt: 'bg-red-100 text-red-700 border-red-200',
+  in_planung: INFO,
+  einladungen_versendet: BRAND,
+  bestaetigt: POSITIVE,
+  abgeschlossen: NEUTRAL,
+  abgesagt: DANGER,
   // RSVP status
-  ausstehend: 'bg-gray-100 text-gray-600 border-gray-200',
-  zugesagt: 'bg-green-100 text-green-700 border-green-200',
-  vielleicht: 'bg-amber-100 text-amber-700 border-amber-200',
+  ausstehend: NEUTRAL,
+  zugesagt: POSITIVE,
+  vielleicht: WARNING,
   // Booking status
-  angefragt: 'bg-blue-100 text-blue-700 border-blue-200',
-  angebot_erhalten: 'bg-yellow-100 text-yellow-700 border-yellow-200',
-  gebucht: 'bg-emerald-100 text-emerald-700 border-emerald-200',
-  storniert: 'bg-red-100 text-red-700 border-red-200',
+  angefragt: INFO,
+  angebot_erhalten: WARNING,
+  gebucht: POSITIVE,
+  storniert: DANGER,
   // Payment status
-  offen: 'bg-amber-100 text-amber-700 border-amber-200',
-  anzahlung: 'bg-yellow-100 text-yellow-700 border-yellow-200',
-  bezahlt: 'bg-green-100 text-green-700 border-green-200',
+  offen: WARNING,
+  anzahlung: WARNING,
+  bezahlt: POSITIVE,
   // Generic
-  aktiv: 'bg-green-100 text-green-700 border-green-200',
-  inaktiv: 'bg-gray-100 text-gray-600 border-gray-200',
-  pausiert: 'bg-yellow-100 text-yellow-700 border-yellow-200',
-  bestanden: 'bg-green-100 text-green-700 border-green-200',
-  nicht_bestanden: 'bg-red-100 text-red-700 border-red-200',
-  gut: 'bg-green-100 text-green-700 border-green-200',
-  befriedigend: 'bg-yellow-100 text-yellow-700 border-yellow-200',
-  beschaedigt: 'bg-orange-100 text-orange-700 border-orange-200',
-  defekt: 'bg-red-100 text-red-700 border-red-200',
-  sehr_gut: 'bg-emerald-100 text-emerald-700 border-emerald-200',
-  verfuegbar: 'bg-green-100 text-green-700 border-green-200',
-  in_wartung: 'bg-amber-100 text-amber-700 border-amber-200',
-  ausgemustert: 'bg-gray-100 text-gray-600 border-gray-200',
+  aktiv: POSITIVE,
+  inaktiv: NEUTRAL,
+  pausiert: WARNING,
+  bestanden: POSITIVE,
+  nicht_bestanden: DANGER,
+  gut: POSITIVE,
+  befriedigend: WARNING,
+  beschaedigt: WARNING,
+  defekt: DANGER,
+  sehr_gut: POSITIVE,
+  verfuegbar: POSITIVE,
+  in_wartung: WARNING,
+  ausgemustert: NEUTRAL,
 };
 
-const DEFAULT_COLOR = 'bg-gray-100 text-gray-600 border-gray-200';
+const DEFAULT_COLOR = NEUTRAL;
 
 /** The valence of a status, said by the page — wins over the word table above,
  *  whose guesses are German hotel/event/payment vocabulary ("offen" = warning
@@ -42,10 +51,10 @@ const DEFAULT_COLOR = 'bg-gray-100 text-gray-600 border-gray-200';
 export type StatusTone = 'positive' | 'warning' | 'danger' | 'info' | 'neutral';
 
 const TONE_COLOR: Record<StatusTone, string> = {
-  positive: 'bg-green-100 text-green-700 border-green-200',
-  warning: 'bg-amber-100 text-amber-700 border-amber-200',
-  danger: 'bg-red-100 text-red-700 border-red-200',
-  info: 'bg-blue-100 text-blue-700 border-blue-200',
+  positive: POSITIVE,
+  warning: WARNING,
+  danger: DANGER,
+  info: INFO,
   neutral: DEFAULT_COLOR,
 };
 

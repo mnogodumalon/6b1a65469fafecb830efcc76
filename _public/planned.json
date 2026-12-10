@@ -41,15 +41,15 @@
           "entity": "antworten",
           "op": "create",
           "fields": [
-            "teilnehmer_vorname",
-            "teilnehmer_nachname",
             "stimme",
+            "termin",
             "umfrage",
-            "termin"
+            "teilnehmer_vorname",
+            "teilnehmer_nachname"
           ],
           "typed": [
-            "teilnehmer_vorname",
-            "stimme"
+            "stimme",
+            "teilnehmer_vorname"
           ]
         }
       ],

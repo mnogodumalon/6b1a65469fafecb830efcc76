@@ -71,7 +71,7 @@ export function BudgetTracker({
   const remaining = budget - booked;
   const over = booked > budget;
   const full = format === 'count' && !over && budget > 0 && booked >= budget;
-  const barColor = over ? 'bg-red-500' : percent >= 80 ? 'bg-amber-500' : 'bg-primary';
+  const barColor = over ? 'bg-destructive' : percent >= 80 ? 'bg-warning' : 'bg-primary';
 
   if (budget <= 0) {
     return (
@@ -97,7 +97,7 @@ export function BudgetTracker({
     >
       <div className="flex items-center justify-between text-sm">
         <span className="font-medium text-muted-foreground">{title}</span>
-        <span className={`font-semibold ${over ? 'text-red-600' : ''}`}>
+        <span className={`font-semibold ${over ? 'text-destructive' : ''}`}>
           {Math.round(percent)}%
         </span>
       </div>
@@ -119,14 +119,14 @@ export function BudgetTracker({
       {showRemaining && (
         <div className="flex items-center justify-between text-xs pt-1 border-t">
           <span className="text-muted-foreground">{words.remaining}</span>
-          <span className={`font-semibold ${over ? 'text-red-600' : full ? 'text-amber-600' : 'text-green-600'}`}>
+          <span className={`font-semibold ${over ? 'text-destructive' : full ? 'text-warning' : 'text-success'}`}>
             {fmt(Math.max(remaining, 0))}
           </span>
         </div>
       )}
 
-      {over && <p className="text-xs text-red-600 font-medium">{words.over}</p>}
-      {full && <p className="text-xs text-amber-600 font-medium">{t('cap_full')}</p>}
+      {over && <p className="text-xs text-destructive font-medium">{words.over}</p>}
+      {full && <p className="text-xs text-warning font-medium">{t('cap_full')}</p>}
     </div>
   );
 }

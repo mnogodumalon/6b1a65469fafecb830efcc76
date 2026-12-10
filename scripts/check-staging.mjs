@@ -163,6 +163,18 @@ if (hasEslint) {
   console.log('check-staging: hook-order check skipped (eslint not installed in this tree)');
 }
 
+// ── 2c. Colours, on this file only (flow pages; a public page is always light) ──
+// Nothing after the lane looks at a flow page's colours in a new build: a hex or a
+// `dark:` class here was a light island in the dark dashboard until the next update.
+if (!isPublic && existsSync('scripts/check-scheme.mjs')) {
+  const sc = spawnSync('node', ['scripts/check-scheme.mjs', '--file', rel], { encoding: 'utf8' });
+  if (sc.status !== 0) {
+    if (sc.stdout) process.stdout.write(sc.stdout);
+    if (sc.stderr) process.stderr.write(sc.stderr);
+    problems.push('scripts/check-scheme.mjs red — write the colour as a token or a light palette class');
+  }
+}
+
 // ── 3. The filters, parsed by the server that will run them ─────────────
 if (!isPublic) {
   const v = spawnSync('node', ['scripts/check-vsql.mjs', rel], { encoding: 'utf8', env: process.env });
@@ -180,7 +192,20 @@ if (!isPublic) {
 // The walk needs the shadcn primitives the E2B template ships (src/components/ui);
 // a bare generator tree (a local test project) says so instead of failing.
 const hasPrimitives = existsSync(resolve('src/components/ui')) || Boolean(process.env.RENDER_SMOKE_ALIASES);
-if (!isPublic && problems.length === 0 && hasPrimitives) {
+// 0.0.684 (gold's relay 2): a public VIEW over a generated hook is walked too — through its route, with the example
+// records — and the lane gets what the visitor READS on every screen (`--transcript`) and the findings nobody is sure
+// of in full, before it says done. Red only for a certain finding, as in the band; the rest is reading material.
+const publicView = isPublic && /View\.tsx$/.test(rel) && existsSync(resolve('_public/planned.json'));
+let walked = false;
+if (publicView && problems.length === 0 && hasPrimitives) {
+  walked = true;
+  const sm = spawnSync('node', ['scripts/render-smoke.mjs', '--staged', rel, '--certain-only', '--transcript'], { encoding: 'utf8', env: process.env, timeout: 240000 });
+  if (sm.stdout) process.stdout.write(sm.stdout);
+  if (sm.stderr) process.stderr.write(sm.stderr);
+  if (sm.status !== 0) problems.push('scripts/render-smoke.mjs red');
+  else console.log('check-staging: read the screens above as the visitor will — a promise the page does not keep, a text that '
+    + 'fits no real record, a planned word left out: fix it now; nobody checks it after you');
+} else if (!isPublic && problems.length === 0 && hasPrimitives) {
   const sm = spawnSync('node', ['scripts/render-smoke.mjs', '--staged', rel, '--certain-only'], { encoding: 'utf8', env: process.env, timeout: 240000 });
   if (sm.stdout) process.stdout.write(sm.stdout);
   if (sm.stderr) process.stderr.write(sm.stderr);
@@ -193,4 +218,4 @@ if (problems.length > 0) {
   console.error(`check-staging: ${problems.length} problem(s) in ${rel} — fix them and run this again`);
   process.exit(1);
 }
-console.log(`check-staging: OK (${rel} — types, page rules${isPublic ? '' : ', server-checked filters and a rendered walk'} green)`);
+console.log(`check-staging: OK (${rel} — types, page rules${isPublic ? (walked ? ' and a rendered walk' : '') : ', server-checked filters and a rendered walk'} green)`);

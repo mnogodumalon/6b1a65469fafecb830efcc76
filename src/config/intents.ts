@@ -43,8 +43,8 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
-  { path: '/intents/umfrage-anlegen', label: { de: 'Umfrage mit Terminen anlegen', en: 'Create poll with dates' }, icon: IconCalendarPlus, description: 'Eine neue Umfrage mit Titel, Beschreibung und Ort anlegen und gleich mehrere Terminvorschläge eintragen.' },
-  { path: '/intents/umfrage-abschliessen', label: { de: 'Finalen Termin festlegen und Umfrage schließen', en: 'Set final date and close poll' }, icon: IconCircleCheck, description: 'Für eine offene Umfrage den finalen Termin wählen und die Umfrage schließen, danach ist Abstimmen nicht mehr möglich.' },
+  { path: '/intents/umfrage-anlegen', label: { de: 'Umfrage mit Terminen anlegen', en: 'Create poll with dates' }, icon: IconCalendarPlus, description: { de: 'Eine neue Umfrage mit Titel, Beschreibung und Ort anlegen und gleich mehrere Terminvorschläge eintragen.', en: 'Create a new poll with a title, description, and location, and add several proposed dates right away.' } },
+  { path: '/intents/umfrage-abschliessen', label: { de: 'Finalen Termin festlegen und Umfrage schließen', en: 'Set final date and close poll' }, icon: IconCircleCheck, description: { de: 'Für eine offene Umfrage den finalen Termin wählen und die Umfrage schließen, danach ist Abstimmen nicht mehr möglich.', en: 'For an open poll, choose the final date and close the poll; voting is no longer possible afterward.' } },
   // </custom:intents>
 ];
 
@@ -64,5 +64,5 @@ export const INTENTS_PENDING = false;
  * pulsing "werden erstellt …" in every deployed Phase-1 bundle forever — no
  * code path redeploys Phase 1 without the flag (live 03.09.2026).
  */
-export const INTENTS_PENDING_SINCE: string | null = '2026-12-10T08:41:06+00:00';
+export const INTENTS_PENDING_SINCE: string | null = null;
 export const PENDING_MAX_MINUTES = 30;

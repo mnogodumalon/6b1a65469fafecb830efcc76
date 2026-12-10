@@ -293,6 +293,9 @@ export interface UsePublicEntryOptions {
   steps?: string[][];
   /** A last step „Alles richtig?“ before the send (the design's `review`). */
   review?: boolean;
+  /** Always hand out `wizard`, even for one step without a review (a page hook: its view reads `wizard`
+   *  either way — one step and no review is drawn as one card, more steps or a review as a flow). */
+  stepped?: boolean;
 }
 
 /** The form in steps — the step shown, the way between them, the check of one step. */
@@ -414,7 +417,7 @@ const NO_ROWS: JourneyRecord[] = [];
 
 export interface ChildItem { id: string; values: Record<string, unknown>; rows: SummaryItem[] }
 
-export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn = NO_STEPS, review = false }: UsePublicEntryOptions): PublicEntryView {
+export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn = NO_STEPS, review = false, stepped: always = false }: UsePublicEntryOptions): PublicEntryView {
   const E = spec.entity as EntityKey;
   const S = spec.subject;
   const visitor = useVisitorKey();
@@ -475,7 +478,7 @@ export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn 
   const fields = useMemo(() => spec.fields.map(f => f.key).filter(k => shownIn(k, cond)), [spec.fields, shownIn, cond]);
   const required = useMemo(() => Object.fromEntries(spec.fields.map(f => [f.key, f.required && shownIn(f.key, cond)])), [spec.fields, shownIn, cond]);
   // the input steps: the design's, or — for a review or a second record without steps — all fields on one step
-  const stepped = stepsIn.length > 1 || review;
+  const stepped = stepsIn.length > 1 || review || always;
   const steps = useMemo(() => (stepsIn.length > 1 ? stepsIn : stepped ? [spec.fields.map(f => f.key)] : NO_STEPS), [stepsIn, stepped, spec.fields]);
   // field → its step: the form's error summary and „Ändern“ read it, the shell's draft keeps it
   const stepOf = useMemo(

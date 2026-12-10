@@ -127,7 +127,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
       <div data-testid="error-boundary-fallback" className="flex flex-col items-center justify-center min-h-screen gap-4 p-8">
         <div className="w-12 h-12 rounded-2xl bg-destructive/10 flex items-center justify-center">
           {repairDone
-            ? <IconCheck size={22} className="text-green-500" />
+            ? <IconCheck size={22} className="text-success" />
             : <IconAlertTriangle size={22} className="text-destructive" />}
         </div>
         <div className="text-center">

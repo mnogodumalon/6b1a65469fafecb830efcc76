@@ -76,9 +76,9 @@ export function Layout() {
         style.setAttribute('data-here', '');
         sr.appendChild(style);
       }
-      // #d24601 = text-action-orange-dark der Widget-Library (here-Optik)
+      // --nav-here = klar color-text-brand-primary (here-Optik); the hex is only the fallback before index.css loads
       style.textContent = onDashboard
-        ? 'a { color: var(--nav-here, #d24601) !important; font-weight: 500; cursor: default; }'
+        ? 'a { color: var(--nav-here, #c94300) !important; font-weight: 500; cursor: default; }'
         : '';
       return true;
     };

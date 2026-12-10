@@ -383,7 +383,7 @@ export function AntwortenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="teilnehmer_vorname">{labelFor('teilnehmer_vorname')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="teilnehmer_vorname"
-          placeholder="z. B. Anna"
+          placeholder=""
           value={fields.teilnehmer_vorname ?? ''}
           onChange={e => setFields(f => ({ ...f, teilnehmer_vorname: e.target.value }))}
           required
@@ -398,7 +398,7 @@ export function AntwortenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="teilnehmer_nachname">{labelFor('teilnehmer_nachname')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="teilnehmer_nachname"
-          placeholder="z. B. Müller"
+          placeholder=""
           value={fields.teilnehmer_nachname ?? ''}
           onChange={e => setFields(f => ({ ...f, teilnehmer_nachname: e.target.value }))}
           required
@@ -462,7 +462,7 @@ export function AntwortenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="umfrage">{labelFor('umfrage')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="umfrage"
-          placeholder="Welche Umfrage?"
+          placeholder=""
           items={umfragenListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('umfragen', r.fields as Record<string, unknown>) || r.record_id,
@@ -482,7 +482,7 @@ export function AntwortenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="termin">{labelFor('termin')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="termin"
-          placeholder="Welcher Termin?"
+          placeholder=""
           items={((pid) => (pid ? terminvorschlaegeListAll.filter(r => extractRecordId(r.fields.umfrage) === pid) : terminvorschlaegeListAll))(extractRecordId(fields.umfrage)).map(r => ({
             id: r.record_id,
             label: displayNameOf('terminvorschlaege', r.fields as Record<string, unknown>) || r.record_id,
@@ -647,7 +647,7 @@ export function AntwortenDialog({ open, onClose, onSubmit, defaultValues, record
                 ${scanning
                   ? 'border-primary/40 bg-primary/5'
                   : scanSuccess
-                    ? 'border-green-500/40 bg-green-50/50'
+                    ? 'border-success/40 bg-success/5'
                     : dragOver
                       ? 'border-primary bg-primary/10 scale-[1.01]'
                       : 'border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/50'
@@ -666,11 +666,11 @@ export function AntwortenDialog({ open, onClose, onSubmit, defaultValues, record
                 </div>
               ) : scanSuccess ? (
                 <div className="flex flex-col items-center justify-center py-8 gap-3">
-                  <div className="h-14 w-14 rounded-full bg-green-100 flex items-center justify-center">
-                    <IconCircleCheck className="h-7 w-7 text-green-600" />
+                  <div className="h-14 w-14 rounded-full bg-success/10 flex items-center justify-center">
+                    <IconCircleCheck className="h-7 w-7 text-success" />
                   </div>
                   <div className="text-center">
-                    <p className="text-sm font-medium text-green-700">{t('scan_success')}</p>
+                    <p className="text-sm font-medium text-success">{t('scan_success')}</p>
                     <p className="text-xs text-muted-foreground mt-0.5">{t('scan_success_sub')}</p>
                   </div>
                 </div>

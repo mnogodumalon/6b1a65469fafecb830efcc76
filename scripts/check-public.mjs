@@ -1435,30 +1435,41 @@ if (pageOnly) {
         errors.push(`${fileArg}:${line}: the page ${what} next to its generated hook ${hookName} — the hook owns loading, forms, checks and the send; draw what it returns, nothing else`);
       }
     }
-    // Denys 08.12.2026 („mach es genau so wie bei Abläufen“, V2 on 0.0.671 drew four steps as one form): a VIEW
-    // over an ENTRY hook is a flow page — the shell, a step per wizard step, StepNav, „Prüfen“ with SummaryStep
-    // whose confirm sends, the record to pick when the page has one (check-intents holds flows the same way)
+    // The form follows the task (Denys 09.12.2026, replacing 08.12.): a VIEW over an ENTRY hook whose hook has
+    // steps, a „Prüfen“ or a second record (parent / children / also) is a flow page — the shell, a step per wizard
+    // step, StepNav, „Prüfen“ with SummaryStep whose confirm sends when there is one. One step without a review
+    // (a quiz answer, a vote, a few fields) is ONE CARD: its fields, the send button, the sent screen.
     if (designedHook && viewOf && /\busePublicEntry\(/.test(hookSrc)) {
-      const need = [
-        [/<IntentWizardShell\b/, '<IntentWizardShell currentStep={wizard.step} onStepChange={wizard.go} forms={[page.entry.form]} draftKey={wizard.draftKey}>'],
-        [/<WizardStep\b/, 'one <WizardStep> per page.entry.wizard.steps entry'],
-        [/<StepNav\b[^>]*onNext=/, '<StepNav onNext={wizard.check} /> on each input step'],
-        [/<SummaryStep\b/, 'the „Prüfen“ step: <SummaryStep … variants={[{ id: \'send\', label, confirm: () => page.entry.send() }]} />'],
-        [/\.wizard\b/, 'the steps from page.entry.wizard (steps, step, go, check)'],
-        [/['"]sent['"]/, "the sent screen for page.state === 'sent'"],
-      ];
       const slug = (/export const \w+Slug = '([^']+)'/.exec(hookSrc) || [])[1];
       const pagesFile = join('src', 'config', 'pages.ts');
+      let block = '';
       if (slug && existsSync(pagesFile)) {
         const all = readFileSync(pagesFile, 'utf8');
         const at = all.indexOf(`"slug": "${slug}"`);
         const next = at < 0 ? -1 : all.indexOf('"slug": "', at + 1);
-        const block = at < 0 ? '' : all.slice(at, next < 0 ? undefined : next);
-        if (/"role":\s*"subject"/.test(block)) need.push([/\.pick\(/, 'the record the entry is about: when page.entry.needsPick, its subjects as a choice calling page.entry.pick(r.id) on wizard.pickStep']);
+        block = at < 0 ? '' : all.slice(at, next < 0 ? undefined : next);
       }
+      let steps = [];
+      try { steps = JSON.parse((/const STEPS: string\[\]\[\] = (\[[\s\S]*?\]);/.exec(hookSrc) || [])[1] || '[]'); } catch { steps = []; }
+      const review = /const REVIEW = true\b/.test(hookSrc);
+      const flow = review || steps.length > 1 || /"role":\s*"(parent|children|also)"/.test(block);
+      const need = flow ? [
+        [/<IntentWizardShell\b/, '<IntentWizardShell currentStep={wizard.step} onStepChange={wizard.go} forms={[page.entry.form]} draftKey={wizard.draftKey}>'],
+        [/<WizardStep\b/, 'one <WizardStep> per page.entry.wizard.steps entry'],
+        [/<StepNav\b[^>]*onNext=/, '<StepNav onNext={wizard.check} /> on each input step'],
+        ...(review ? [[/<SummaryStep\b/, 'the „Prüfen“ step: <SummaryStep … variants={[{ id: \'send\', label, confirm: () => page.entry.send() }]} />']] : []),
+        [/\.wizard\b/, 'the steps from page.entry.wizard (steps, step, go, check, kinds)'],
+        [/['"]sent['"]/, "the sent screen for page.state === 'sent'"],
+      ] : [
+        [/\.send\(/, 'the send button calling page.entry.send()'],
+        [/['"]sent['"]/, "the sent screen for page.state === 'sent'"],
+      ];
+      if (/"role":\s*"subject"/.test(block)) need.push([/\.pick\(/, 'the record the entry is about: when page.entry.needsPick, its subjects as a choice calling page.entry.pick(r.id)' + (flow ? ' on wizard.pickStep' : '')]);
       const missing = need.filter(([re]) => !re.test(stagedSrc)).map(([, what]) => what);
-      if (missing.length) {
-        errors.push(`${fileArg}: an entry page is built like a flow page — missing: ${missing.join(' · ')}. Copy the wizard branch of src/components/public/DesignedEntry.tsx; never one flat form`);
+      if (missing.length && flow) {
+        errors.push(`${fileArg}: an entry page with steps is built like a flow page — missing: ${missing.join(' · ')}. Copy the wizard branch of src/components/public/DesignedEntry.tsx; never one flat form`);
+      } else if (missing.length) {
+        errors.push(`${fileArg}: this entry page is one card (one step, no „Prüfen“) — missing: ${missing.join(' · ')}`);
       }
     }
     mine = [];

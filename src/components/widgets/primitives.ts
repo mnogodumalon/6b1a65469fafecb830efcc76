@@ -283,23 +283,23 @@ export type WidgetTone = 'default' | 'primary' | 'success' | 'warning' | 'destru
 export const TONE_DOT: Record<WidgetTone, string> = {
   default: 'bg-muted-foreground',
   primary: 'bg-primary',
-  success: 'bg-emerald-500',
-  warning: 'bg-amber-500',
+  success: 'bg-success',
+  warning: 'bg-warning',
   destructive: 'bg-destructive',
 };
 export const TONE_BAR: Record<WidgetTone, string> = {
   default: 'bg-muted text-foreground',
   primary: 'bg-primary/15 text-primary',
-  success: 'bg-emerald-500/15 text-emerald-700',
-  warning: 'bg-amber-500/15 text-amber-700',
+  success: 'bg-success/15 text-success',
+  warning: 'bg-warning/15 text-warning',
   destructive: 'bg-destructive/15 text-destructive',
 };
 /** Card accent (board cards): a coloured left status bar + faint tint. */
 export const TONE_ACCENT: Record<WidgetTone, string> = {
   default: 'border-l-muted-foreground bg-muted/40',
   primary: 'border-l-primary bg-primary/5',
-  success: 'border-l-emerald-500 bg-emerald-500/5',
-  warning: 'border-l-amber-500 bg-amber-500/5',
+  success: 'border-l-success bg-success/5',
+  warning: 'border-l-warning bg-warning/5',
   destructive: 'border-l-destructive bg-destructive/5',
 };
 /** Text-color per tone — an SVG mark painted with `currentColor` inherits its
@@ -308,8 +308,8 @@ export const TONE_ACCENT: Record<WidgetTone, string> = {
 export const TONE_TEXT: Record<WidgetTone, string> = {
   default: 'text-muted-foreground',
   primary: 'text-primary',
-  success: 'text-emerald-600',
-  warning: 'text-amber-600',
+  success: 'text-success',
+  warning: 'text-warning',
   destructive: 'text-destructive',
 };
 

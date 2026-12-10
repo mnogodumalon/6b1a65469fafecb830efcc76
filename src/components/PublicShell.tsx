@@ -167,7 +167,7 @@ export function PublicShell({ title, description, head = 'plain', eyebrow, facts
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {preview ? (
-        <div className="sticky top-0 z-50 flex items-center justify-center gap-2 bg-amber-500 px-4 py-1.5 text-center text-xs font-medium text-white">
+        <div className="sticky top-0 z-50 flex items-center justify-center gap-2 bg-warning-strong px-4 py-1.5 text-center text-xs font-medium text-warning-strong-foreground">
           <IconEye size={14} stroke={1.5} className="shrink-0" />
           <span>{t('ps_preview_banner')}</span>
         </div>

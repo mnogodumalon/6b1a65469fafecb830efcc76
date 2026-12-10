@@ -815,7 +815,7 @@ export function MapWidget(props: MapWidgetProps) {
           scoped to THIS context too (above Leaflet's 1000, below app overlays). */}
       <div className="flex min-h-0 flex-1 flex-col rounded-[27px] bg-card shadow-lg overflow-hidden isolate">
         {dropped > 0 && (
-          <div role="status" aria-live="polite" className="flex items-center gap-2 border-b border-amber-500/30 bg-amber-500/10 px-4 py-2 text-sm font-medium text-amber-700">
+          <div role="status" aria-live="polite" className="flex items-center gap-2 border-b border-warning/30 bg-warning/10 px-4 py-2 text-sm font-medium text-warning">
             <IconAlertCircle size={16} className="shrink-0" />
             <span className="min-w-0 flex-1">
               {recordsLabel(dropped, i18nLocale)} {MW[i18nLocale].withoutLocation}

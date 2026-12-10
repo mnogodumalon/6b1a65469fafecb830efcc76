@@ -440,7 +440,7 @@ if (gridIdx >= 0) {
 // owner's prompt asked for). The page opens the flow for the record:
 // flowActionFor(entity, field, id, value) from '@/config/plan'.
 {
-  const OWNED = {"updateUmfragenEntry": {"entity": "umfragen", "fields": {"finaler_termin": [{"slug": "umfrage-abschliessen"}], "status": [{"slug": "umfrage-abschliessen", "value": "geschlossen"}]}}};
+  const OWNED = {"updateUmfragenEntry": {"entity": "umfragen", "fields": {"status": [{"slug": "umfrage-abschliessen", "value": "geschlossen"}], "finaler_termin": [{"slug": "umfrage-abschliessen"}]}}};
   const callRe = /\b(update\w+Entry)\s*\(/g;
   let m;
   const hits = [];
@@ -472,7 +472,7 @@ if (gridIdx >= 0) {
 // says „not available“ (Abnahme 5, 04.11.2026: the moderation board's move to
 // FREIGEGEBEN never reached the built flow).
 {
-  const OWNED = {"updateUmfragenEntry": {"entity": "umfragen", "fields": {"finaler_termin": [{"slug": "umfrage-abschliessen"}], "status": [{"slug": "umfrage-abschliessen", "value": "geschlossen"}]}}};
+  const OWNED = {"updateUmfragenEntry": {"entity": "umfragen", "fields": {"status": [{"slug": "umfrage-abschliessen", "value": "geschlossen"}], "finaler_termin": [{"slug": "umfrage-abschliessen"}]}}};
   const owned = new Set();
   for (const own of Object.values(OWNED)) for (const f of Object.keys(own.fields)) owned.add(`${own.entity}.${f}`);
   const dead = [];
@@ -1026,6 +1026,19 @@ if (gridIdx >= 0) {
   }
 }
 
+// 35. Colours follow the scheme (dark mode, 27.11.2026). index.css mirrors Tailwind's palette in
+// the dark scheme and `dark:` applies on the shadcn primitives only, so a page writes tokens and
+// the LIGHT palette. scripts/check-scheme.mjs finds every colour the scheme cannot reach (a hex in
+// a class or an inline style, white on the page, a near-black literal) with file, line and the way
+// out; here its findings for the files this gate judges are errors.
+if (existsSync('scripts/check-scheme.mjs')) {
+  const r35 = spawnSync('node', ['scripts/check-scheme.mjs'], { encoding: 'utf8', env: process.env });
+  const found = `${r35.stdout || ''}`.split('\n').filter(l => l.startsWith('SCHEME: ')).map(l => l.slice(8))
+    .filter(l => !l.startsWith('src/pages/intents/'));
+  if (found.length) {
+    errors.push(`A colour without a dark value — the dashboard follows the platform's dark mode, and this stays a light island or unreadable text there (tokens: bg-card, bg-muted, text-foreground, text-muted-foreground, border-border; a hue: the light palette class, bg-amber-100 text-amber-700; an exact tone: a name in src/theme/custom-colors.css; white on a ground that is no class: data-on-color on that ground):\n  ` + found.slice(0, 15).join('\n  ') + (found.length > 15 ? `\n  … ${found.length - 15} more — node scripts/check-scheme.mjs` : ''));
+  }
+}
 for (const w of warnings) console.log(`WARN: ${w}`);
 if (errors.length > 0) {
   for (const e of errors) console.error(`ERROR: ${e}`);

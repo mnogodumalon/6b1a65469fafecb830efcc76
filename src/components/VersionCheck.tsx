@@ -88,11 +88,11 @@ function rollbackId(d: Deployment): string {
 function deploymentMeta(source: string | undefined): { icon: typeof IconArrowBackUp; colorClass: string; bgClass: string; label: string } {
   switch (source) {
     case 'initial':
-      return { icon: IconSparkles, colorClass: 'text-blue-500', bgClass: 'bg-blue-500/5', label: t('vc_label_initial') };
+      return { icon: IconSparkles, colorClass: 'text-info', bgClass: 'bg-info/5', label: t('vc_label_initial') };
     case 'update':
-      return { icon: IconRefresh, colorClass: 'text-emerald-500', bgClass: 'bg-emerald-500/5', label: t('vc_label_update') };
+      return { icon: IconRefresh, colorClass: 'text-success', bgClass: 'bg-success/5', label: t('vc_label_update') };
     case 'agent':
-      return { icon: IconMessageCircle, colorClass: 'text-violet-500', bgClass: 'bg-violet-500/5', label: t('vc_label_agent') };
+      return { icon: IconMessageCircle, colorClass: 'text-primary', bgClass: 'bg-primary/5', label: t('vc_label_agent') };
     default:
       return { icon: IconArrowBackUp, colorClass: 'text-muted-foreground', bgClass: '', label: '' };
   }
@@ -725,7 +725,7 @@ export function VersionCheck() {
 
               {/* Alternative branches — indented with connector only when main exists */}
               {altKeys.length > 0 && (
-                <div className={mainDeps.length > 0 ? 'ml-4 border-l-2 border-violet-300/50' : ''}>
+                <div className={mainDeps.length > 0 ? 'ml-4 border-l-2 border-primary/30' : ''}>
                   {altKeys.map((branchKey, idx) => {
                     const deps = grouped.get(branchKey)!;
                     const hasLive = branchKey === liveBranch;
@@ -741,7 +741,7 @@ export function VersionCheck() {
                           </span>
                           <div className="flex items-center gap-1.5">
                             {hasLive && (
-                              <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-violet-500/15 text-violet-500 font-semibold uppercase tracking-wider">live</span>
+                              <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-primary/15 text-primary font-semibold uppercase tracking-wider">live</span>
                             )}
                             <IconChevronDown size={12} className="-rotate-90 text-muted-foreground" />
                           </div>
@@ -750,9 +750,9 @@ export function VersionCheck() {
                         <div className="flex items-center gap-0 mb-1">
                           {Array.from({ length: Math.min(deps.length, 8) }).map((_, i) => (
                             <Fragment key={i}>
-                              <div className={`w-2 h-2 rounded-full shrink-0 ${hasLive ? 'bg-violet-500' : 'bg-violet-400'}`} />
+                              <div className={`w-2 h-2 rounded-full shrink-0 ${hasLive ? 'bg-primary' : 'bg-primary/60'}`} />
                               {i < Math.min(deps.length, 8) - 1 && (
-                                <div className={`w-3 h-0.5 ${hasLive ? 'bg-violet-300' : 'bg-violet-200'}`} />
+                                <div className={`w-3 h-0.5 ${hasLive ? 'bg-primary/40' : 'bg-primary/20'}`} />
                               )}
                             </Fragment>
                           ))}

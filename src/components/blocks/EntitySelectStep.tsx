@@ -150,17 +150,14 @@ export interface InlineCreateOptions {
   title?: string;
 }
 
-// Eight calm pastel pairs (background / ink) — a deterministic hue per record
-// so the same guest always gets the same colour and neighbours differ.
+// Calm surface / ink pairs of the Klar DS (0.0.685) — a deterministic tone per record so the same guest always
+// gets the same colour and neighbours differ; tokens, so the pair changes with the scheme (the pastel hex pairs
+// stayed light on a dark page)
 const AVATAR_TONES: Array<[string, string]> = [
-  ['#fbe9df', '#9a3a0f'],
-  ['#e7f0fb', '#1f4d8f'],
-  ['#e9f5ee', '#1a6b42'],
-  ['#fdf3df', '#8a5a00'],
-  ['#f1e9fb', '#5b2e9a'],
-  ['#e6f5f7', '#13636f'],
-  ['#fbe8ef', '#8f2447'],
-  ['#eef1f5', '#3d4653'],
+  ['var(--accent)', 'var(--accent-foreground)'],
+  ['var(--secondary)', 'var(--info)'],
+  ['var(--muted)', 'var(--foreground)'],
+  ['var(--info-border)', 'var(--foreground)'],
 ];
 
 /** How many rows the search-first list shows at once. Beyond this the footer

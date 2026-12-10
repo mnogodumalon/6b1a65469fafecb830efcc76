@@ -87,6 +87,10 @@
   --color-info: var(--info);
   --color-info-border: var(--info-border);
   --color-text-subtle: var(--text-subtle);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-strong: var(--warning-strong);
+  --color-warning-strong-foreground: var(--warning-strong-foreground);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -100,10 +104,12 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  /* Klar DS radii: buttons 0.3125rem (klar-radius-buttons), inputs and small panels 0.625rem (klar-radius-inputs),
+     panels 1.25rem (klar-radius-panels) */
+  --radius-sm: 0.3125rem;
+  --radius-md: 0.625rem;
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: var(--radius);
   /* Figma shadows: subtle warm grey + soft card elevation */
   --shadow-sm: var(--elevation-sm);
   --shadow: var(--elevation-sm);
@@ -175,134 +181,123 @@
   --z-lightbox: 60;  /* media lightbox (above overlays)     */
   --z-drag: 100;     /* drag ghost (above everything)       */
 
-  /* Figma: 16px nav items, 27px cards, 100px pills */
-  --radius: 1rem;
+  /* Klar design system (`klar-ds.css`, @ll/tailwindcss-design-system 4.6.0, 0.0.685): every colour below is one
+   * half of the `--klar-<name>` its comment names — the light half here, the dark half in `.dark` (Denys 10.12.2026:
+   * „passe alles an Klar Design Schema“, the brand orange included). `tests/test_klar_ds_parity.py` holds each pair
+   * against a checked-in copy of the file; „a | b“ takes the light half of a and the dark half of b. */
+  --radius: 1.25rem;                 /* klar-radius-panels */
 
-  /* neutral/50 — warm light grey page background */
-  --background: #f9f8f7;
-  /* neutral/900 — black text */
-  --foreground: #000000;
+  --background: #f9f8f7;             /* klar: color-background-neutral-secondary */
+  --foreground: #000000;             /* klar: color-text-default-primary */
+  --card: #ffffff;                   /* klar: color-background-neutral-primary */
+  --card-foreground: #000000;        /* klar: color-text-default-primary */
+  --popover: #ffffff;                /* klar: color-background-neutral-primary */
+  --popover-foreground: #000000;     /* klar: color-text-default-primary */
 
-  /* neutral/0 — white cards */
-  --card: #ffffff;
-  --card-foreground: #000000;
+  --primary: #c94300;                /* klar: color-background-brand-primary */
+  --primary-foreground: #ffffff;     /* klar: color-text-brand-on-primary */
+  --secondary: #eff6ff;              /* klar: color-background-info-primary */
+  --secondary-foreground: #000000;   /* klar: color-text-default-primary */
+  --muted: #eceae7;                  /* klar: color-background-neutral-secondary-hover */
+  --muted-foreground: #767676;       /* klar: color-text-default-secondary */
+  /* text people must read on a card (was #666 before the Klar DS; the DS's secondary text is 4.5:1 on white) */
+  --text-subtle: #767676;            /* klar: color-text-default-secondary */
+  --accent: #fff4ee;                 /* klar: color-background-brand-secondary */
+  --accent-foreground: #b83d00;      /* klar: color-text-brand-on-secondary */
+  --destructive: #c00f0c;            /* klar: color-text-danger-primary */
+  /* text ON a solid destructive surface (the HeroBanner action) — without it the label inherits the red */
+  --destructive-foreground: #fad8d8; /* klar: color-text-danger-on-primary | color-text-danger-on-secondary */
+  /* success and warning — the tones of the widget family, StatCard, HeroBanner, BudgetTracker, StatusBadge */
+  --success: #166534;                /* klar: color-text-positive-secondary */
+  --warning: #ab5f0a;                /* klar: color-text-warning-primary */
+  --warning-strong: #ab5f0a;         /* klar: color-background-warning-secondary */
+  --warning-strong-foreground: #f9f8f7; /* klar: color-text-warning-on-secondary */
 
-  --popover: #ffffff;
-  --popover-foreground: #000000;
+  --border: #e5e7eb;                 /* klar: color-border-default-secondary */
+  --input: #d9d9d9;                  /* klar: color-text-default-tertiary */
+  --ring: #c94300;                   /* klar: color-border-brand-primary */
 
-  /* orange/500 — primary CTA buttons */
-  --primary: #d14600;
-  --primary-foreground: #ffffff;
+  --chart-1: #c94300;                /* klar: color-background-brand-primary */
+  --chart-2: #1e40af;                /* klar: color-text-link */
+  --chart-3: #166534;                /* klar: color-text-positive-secondary */
+  --chart-4: #767676;                /* klar: color-text-default-secondary */
+  --chart-5: #bfdbfe;                /* klar: color-background-info-secondary */
 
-  /* blue/10 + blue/900 — secondary (table headers, subtle highlights) */
-  --secondary: #eff6ff;
-  --secondary-foreground: #374151;
+  --sidebar: #ffffff;                /* klar: color-background-neutral-primary */
+  --sidebar-foreground: #000000;     /* klar: color-text-default-primary */
+  --sidebar-primary: #c94300;        /* klar: color-background-brand-primary */
+  --sidebar-primary-foreground: #ffffff; /* klar: color-text-brand-on-primary */
+  --sidebar-accent: #fff4ee;         /* klar: color-background-brand-secondary */
+  --sidebar-accent-foreground: #b83d00; /* klar: color-text-brand-on-secondary */
+  --sidebar-border: #e5e7eb;         /* klar: color-border-default-secondary */
+  --sidebar-ring: #c94300;           /* klar: color-border-brand-primary */
 
-  /* neutral/200 + neutral/500 — muted backgrounds and text */
-  --muted: #e5e7eb;
-  --muted-foreground: #9b9b9b;
-  /* readable secondary text (5.7:1 on white) — the brand's muted token stays as it is (Abnahme 7: the
-     public page's subtitle read too faint); use for text people must read, not for decoration */
-  --text-subtle: #666666;
+  /* text and outline of the blue pill (lookup values, notices) */
+  --info: #1e40af;                   /* klar: color-text-link */
+  --info-border: #bfdbfe;            /* klar: color-background-info-secondary */
+  /* the "you are here" of the platform's nav list (NavRows, Layout) */
+  --nav-here: #c94300;               /* klar: color-text-brand-primary */
 
-  /* orange/50 + orange/900 — accent (active nav, hover states) */
-  --accent: #fff4ee;
-  --accent-foreground: #c94300;
-
-  --destructive: oklch(0.577 0.245 27.325);
-  /* Text ON solid destructive surfaces (e.g. the HeroBanner action button).
-   * Without this token, text-destructive-foreground generates NO utility and
-   * the label inherits the surrounding red — invisible button text. */
-  --destructive-foreground: #ffffff;
-
-  /* neutral/200 — borders */
-  --border: #e5e7eb;
-  /* neutral/400 — input borders */
-  --input: #d9d9d9;
-  /* orange/500 — focus ring */
-  --ring: #d14600;
-
-  /* Chart palette: orange → blue → dark → warm → light */
-  --chart-1: #ff5c00;
-  --chart-2: #2563eb;
-  --chart-3: #d14600;
-  --chart-4: #374151;
-  --chart-5: #bfdbfe;
-
-  /* Light sidebar (matches Figma: white bg, warm accents) */
-  --sidebar: #ffffff;
-  --sidebar-foreground: #374151;
-  --sidebar-primary: #d14600;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #fff4ee;
-  --sidebar-accent-foreground: #c94300;
-  --sidebar-border: #e5e7eb;
-  --sidebar-ring: #d14600;
-
-  /* blue/600 + blue/200 — text and outline of the blue pill (lookup values, notices) */
-  --info: #2563eb;
-  --info-border: #bfdbfe;
-  /* The "you are here" orange of the platform's nav list (NavRows, Layout) */
-  --nav-here: #d24601;
-
-  /* Elevation — read by the --shadow-* theme values above, so `shadow-lg` etc.
-     change with the scheme. Figma: subtle warm grey + soft card elevation. */
-  --elevation-sm: 0 0 4px 0 rgba(155, 155, 155, 0.5);
-  --elevation-md: 0 4px 16px 0 rgba(0, 0, 0, 0.06);
-  --elevation-lg: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
-  --elevation-xl: 0 8px 32px 0 rgba(0, 0, 0, 0.12);
-  --elevation-2xl: 0 12px 48px 0 rgba(0, 0, 0, 0.15);
+  /* Elevation — read by the --shadow-* theme values above, so `shadow-lg` etc. change with the scheme:
+     klar-shadow-panels for cards, klar-shadow-modal for what floats */
+  --elevation-sm: 0 0 1rem #a3a19e29;
+  --elevation-md: 0 0 1rem #a3a19e29;
+  --elevation-lg: 0 0.5rem 1rem #a3a19e29;
+  --elevation-xl: 0 0.5rem 1rem #a3a19e29;
+  --elevation-2xl: 0 0.5rem 1rem #a3a19e29;
 }
 
 /* ── Dark scheme ────────────────────────────────────────────────────────
- * The values are the DARK halves of the platform widgets' `--klar-color-*`
- * light-dark() pairs (react-webcomponents, read 27.11.2026), so the content
- * matches the header and the drawer next to it. Written as a second block,
- * never as light-dark() or color-mix(): the sandbox's CSS chain is older than
- * a local one (see CLAUDE.md "Hand-written CSS").
- * The brand stays: --primary / --ring are #d14600 in both schemes, as the
- * platform's brand-primary is.
+ * The DARK halves of the same `--klar-*` pairs as above (one line per token, the same comment), so the content
+ * matches the platform's header and drawer next to it. Written as a second block, never as light-dark() or
+ * color-mix(): the sandbox's CSS chain is older than a local one (see CLAUDE.md "Hand-written CSS").
  * A public page (#/public) never gets the class — it stays light. */
 .dark {
-  /* background-neutral-secondary / text-default-primary */
-  --background: #1f1f1f;
-  --foreground: #eceae7;
-  /* background-neutral-primary — the platform's surfaces are DARKER than its page */
-  --card: #1b1a19;
-  --card-foreground: #eceae7;
-  --popover: #1b1a19;
-  --popover-foreground: #eceae7;
-  /* background-info-primary / icons-default-secondary */
-  --secondary: #1f2836;
-  --secondary-foreground: #e5e7eb;
-  /* background-neutral-tertiary / text-default-secondary */
-  --muted: #2a2928;
-  --muted-foreground: #a3a19e;
-  --text-subtle: #a3a19e;
-  /* background-brand-secondary / text-brand-on-secondary — the platform's hover and active fill */
-  --accent: #9e3300;
-  --accent-foreground: #fff4ee;
-  /* border-danger-secondary */
-  --destructive: #ec221f;
-  /* border-default-secondary; inputs one step lighter (text-default-tertiary), as in light */
-  --border: #3d3d3d;
-  --input: #5c5c5c;
+  --background: #1f1f1f;             /* klar: color-background-neutral-secondary */
+  --foreground: #eceae7;             /* klar: color-text-default-primary */
+  --card: #1b1a19;                   /* klar: color-background-neutral-primary */
+  --card-foreground: #eceae7;        /* klar: color-text-default-primary */
+  --popover: #1b1a19;                /* klar: color-background-neutral-primary */
+  --popover-foreground: #eceae7;     /* klar: color-text-default-primary */
 
-  --chart-2: #60a5fa;
-  --chart-4: #a3a19e;
-  --chart-5: #1e3a8a;
+  --primary: #e2540e;                /* klar: color-background-brand-primary */
+  --primary-foreground: #ffffff;     /* klar: color-text-brand-on-primary */
+  --secondary: #1f2836;              /* klar: color-background-info-primary */
+  --secondary-foreground: #eceae7;   /* klar: color-text-default-primary */
+  --muted: #2a2928;                  /* klar: color-background-neutral-secondary-hover */
+  --muted-foreground: #a3a19e;       /* klar: color-text-default-secondary */
+  --text-subtle: #a3a19e;            /* klar: color-text-default-secondary */
+  --accent: #9e3300;                 /* klar: color-background-brand-secondary */
+  --accent-foreground: #f9f8f7;      /* klar: color-text-brand-on-secondary */
+  --destructive: #f4776a;            /* klar: color-text-danger-primary */
+  --destructive-foreground: #900b09; /* klar: color-text-danger-on-primary | color-text-danger-on-secondary */
+  --success: #22c55e;                /* klar: color-text-positive-secondary */
+  --warning: #df8e02;                /* klar: color-text-warning-primary */
+  --warning-strong: #974307;         /* klar: color-background-warning-secondary */
+  --warning-strong-foreground: #ffda6e; /* klar: color-text-warning-on-secondary */
 
-  --sidebar: #1b1a19;
-  --sidebar-foreground: #e5e7eb;
-  --sidebar-accent: #9e3300;
-  --sidebar-accent-foreground: #fff4ee;
-  --sidebar-border: #3d3d3d;
+  --border: #3d3d3d;                 /* klar: color-border-default-secondary */
+  --input: #5c5c5c;                  /* klar: color-text-default-tertiary */
+  --ring: #e2540e;                   /* klar: color-border-brand-primary */
 
-  /* text-link / background-info-secondary */
-  --info: #60a5fa;
-  --info-border: #1e3a8a;
-  /* icons-brand-primary-hover */
-  --nav-here: #ff7a38;
+  --chart-1: #e2540e;                /* klar: color-background-brand-primary */
+  --chart-2: #60a5fa;                /* klar: color-text-link */
+  --chart-3: #22c55e;                /* klar: color-text-positive-secondary */
+  --chart-4: #a3a19e;                /* klar: color-text-default-secondary */
+  --chart-5: #1e3a8a;                /* klar: color-background-info-secondary */
+
+  --sidebar: #1b1a19;                /* klar: color-background-neutral-primary */
+  --sidebar-foreground: #eceae7;     /* klar: color-text-default-primary */
+  --sidebar-primary: #e2540e;        /* klar: color-background-brand-primary */
+  --sidebar-primary-foreground: #ffffff; /* klar: color-text-brand-on-primary */
+  --sidebar-accent: #9e3300;         /* klar: color-background-brand-secondary */
+  --sidebar-accent-foreground: #f9f8f7; /* klar: color-text-brand-on-secondary */
+  --sidebar-border: #3d3d3d;         /* klar: color-border-default-secondary */
+  --sidebar-ring: #e2540e;           /* klar: color-border-brand-primary */
+
+  --info: #60a5fa;                   /* klar: color-text-link */
+  --info-border: #1e3a8a;            /* klar: color-background-info-secondary */
+  --nav-here: #e2540e;               /* klar: color-text-brand-primary */
 
   /* A shadow is invisible on a dark page: every elevation also draws a hairline
      (background-neutral-tertiary / border-default-secondary), else a card and the page run together. */

@@ -84,7 +84,7 @@
         // The version decides whether dark mode is released (app/core/features.py, written in by
         // the backend): while it is 'off' — or the placeholder was never replaced — the class
         // `dark` is never set, whatever the cookie and the OS say.
-        var DARK_AVAILABLE = 'off' === 'on';
+        var DARK_AVAILABLE = 'on' === 'on';
         var pinned = d.getAttribute('data-scheme') === 'light';
         function resolve() {
           if (pinned) { adopt('light'); if (d.classList.contains('dark')) d.classList.remove('dark'); return; }

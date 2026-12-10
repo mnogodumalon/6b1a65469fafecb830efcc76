@@ -101,8 +101,8 @@ export function DashboardError({ error, onRetry }: { error: Error; onRetry: () =
   if (repairDone) {
     return (
       <div className="flex flex-col items-center justify-center py-24 gap-4">
-        <div className="w-12 h-12 rounded-2xl bg-green-500/10 flex items-center justify-center">
-          <IconCheck size={22} className="text-green-500" />
+        <div className="w-12 h-12 rounded-2xl bg-success/10 flex items-center justify-center">
+          <IconCheck size={22} className="text-success" />
         </div>
         <div className="text-center">
           <h3 className="font-semibold text-foreground mb-1">{t('repair_done_title')}</h3>

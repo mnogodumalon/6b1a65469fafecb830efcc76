@@ -291,17 +291,17 @@ export default function AppMap() {
   }, [map, groups]);
 
   return (
-    <PageShell title={t('am_title')} subtitle={view === 'main' ? subtitle : ''} badge={<span className="inline-flex items-center rounded-full bg-[#fff4ed] px-2 py-0.5 text-xs font-medium leading-none text-[#d24601]">{t('am_beta')}</span>}>
+    <PageShell title={t('am_title')} subtitle={view === 'main' ? subtitle : ''} badge={<span className="inline-flex items-center rounded-full bg-accent px-2 py-0.5 text-xs font-medium leading-none text-accent-foreground">{t('am_beta')}</span>}>
       {loading && <p className="text-sm text-muted-foreground">{t('am_loading')}</p>}
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       {!loading && !error && !map && <p className="text-sm text-muted-foreground">{t('am_none')}</p>}
       {map && st?.stale && (
-        <p role="status" className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm text-amber-900">
+        <p role="status" className="mb-4 rounded-2xl border border-warning/30 bg-warning/10 px-4 py-2.5 text-sm text-foreground">
           {t(/rollback/i.test(st.stale.reason ?? '') ? 'am_stale_rollback' : 'am_stale', { date: new Date(st.stale.at).toLocaleDateString(localeTag()) })}
         </p>
       )}
       {map && st?.planningFailed && (
-        <p role="alert" data-planning-failed className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm text-amber-900">
+        <p role="alert" data-planning-failed className="mb-4 rounded-2xl border border-warning/30 bg-warning/10 px-4 py-2.5 text-sm text-foreground">
           {t(st.planningFailed.adopted ? 'am_planning_failed_adopted' : 'am_planning_failed', { date: new Date(st.planningFailed.at).toLocaleDateString(localeTag()) })}
         </p>
       )}
@@ -532,7 +532,7 @@ function LineRow({ line, card, more, flowLink }: { line: MapLine; card?: boolean
   const pendingLabel = pending !== undefined && e?.options ? e.options.find(o => o.value === String(pending))?.label : undefined;
   const label = pendingLabel ?? valueLabel(line);
   const control = inline && e ? <InlineControl line={line} busy={busy} pending={pending} onChoose={choose} /> : null;
-  const chip = label ? <span className={`mx-0.5 rounded-md px-1.5 py-0.5 font-semibold ${assumed ? 'bg-amber-100 text-amber-900' : 'bg-secondary text-secondary-foreground'}`}>{label}</span> : null;
+  const chip = label ? <span className={`mx-0.5 rounded-md px-1.5 py-0.5 font-semibold ${assumed ? 'bg-warning/15 text-foreground' : 'bg-secondary text-secondary-foreground'}`}>{label}</span> : null;
   const confirmAction = line.actions?.find(a => a.id === 'confirm');
   const fileAction = line.actions?.find(a => a.id === 'file');
   // „Einrichten“ under „Fehlt noch“: the gap's sentence goes through the change door as the owner's wish
@@ -579,7 +579,7 @@ function LineRow({ line, card, more, flowLink }: { line: MapLine; card?: boolean
         <div className="min-w-0 flex-1">
           <p className={card ? 'text-base' : 'text-sm'}>
             {rich(parts[0])}{slot && (control ?? chip)}{slot && rich(parts.slice(1).join(''))}
-            {assumed && <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 align-middle text-[11px] font-semibold text-amber-900">{t('am_assumed_tag')}</span>}
+            {assumed && <span className="ml-2 rounded-full bg-warning/15 px-2 py-0.5 align-middle text-[11px] font-semibold text-foreground">{t('am_assumed_tag')}</span>}
             {inferred && <span className="ml-2 rounded-full bg-secondary px-2 py-0.5 align-middle text-[11px] font-semibold text-secondary-foreground" title={t('am_inferred_hint')}>{t('am_inferred_tag')}</span>}
             {flowLink && line.about.kind === 'intent' && (
               <> <button type="button" onClick={() => c.navigate(`/intents/${line.about.id}`)} className="inline-flex items-center gap-0.5 font-semibold text-primary hover:underline">{line.about.label ?? line.about.id}<IconChevronRight size={14} aria-hidden="true" /></button></>

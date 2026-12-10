@@ -54,15 +54,15 @@ interface StatCardProps {
 const TONE_CARD: Record<StatCardTone, string> = {
   default: '',
   primary: 'border-primary/30',
-  success: 'border-emerald-200',
-  warning: 'border-amber-200 bg-gradient-to-b from-amber-50/70 to-card',
-  destructive: 'border-red-200 bg-gradient-to-b from-red-50/70 to-card',
+  success: 'border-success/30',
+  warning: 'border-warning/30 bg-gradient-to-b from-warning/5 to-card',
+  destructive: 'border-destructive/30 bg-gradient-to-b from-destructive/5 to-card',
 };
 const TONE_VALUE: Record<StatCardTone, string> = {
   default: 'text-foreground',
   primary: 'text-primary',
-  success: 'text-emerald-600',
-  warning: 'text-amber-700',
+  success: 'text-success',
+  warning: 'text-warning',
   destructive: 'text-destructive',
 };
 
