@@ -1,19 +1,19 @@
 import { useParams } from 'react-router-dom';
 
 /**
- * Workbench section pages (PLAN C2, O6): `#/werkzeuge`, `#/dateien`,
- * `#/oeffentliche-seiten`. The SPA is a host like the platform shell: it
- * places the ReWe page widget next to the dock column (`la-dock`, closed until
- * an element sends `dock:open`), nothing else. The widgets mount the Klar
- * elements themselves (tools table, files, public pages list) — those come
- * from the embed scripts in index.html, never from this bundle.
+ * Workbench section pages (PLAN C2): `#/werkzeuge`, `#/dateien`. The SPA is
+ * a host like the platform shell: it places the ReWe page widget next to the
+ * dock column (`la-dock`, closed until an element sends `dock:open`), nothing
+ * else. The widgets mount the Klar elements themselves (tools table, files) —
+ * those come from the embed scripts in index.html, never from this bundle.
  *
  * Same layout as the shell's `createSectionPage` (react-webcomponents,
- * content-widget/src/sectionPage.ts). The center column of Layout is the
- * scroll container, so the dock sticks inside it: top = the page padding
- * (`--la-page-vpadding`, set on <main>), height = viewport minus the header
- * bar (`--la-header-bar-height`, published by la-header-bar-widget) minus the
- * padding above and below.
+ * content-widget/src/sectionPage.ts): the dock is a full-height column flush
+ * with the header bar and the right edge. Negative margins cancel the page
+ * padding of <main> (`--la-page-vpadding`, `--la-page-hpadding`) above, right
+ * and below; it sticks at the top of the center column (the scroll container),
+ * and its height is the viewport minus the header bar (`--la-header-bar-height`,
+ * published by la-header-bar-widget).
  */
 const APPGROUP_ID = '6b1a65469fafecb830efcc76';
 
@@ -24,8 +24,9 @@ function SectionLayout({ children }: { children: React.ReactNode }) {
       <la-dock
         className="sticky self-start shrink-0"
         style={{
-          top: 'var(--la-page-vpadding, 1.5rem)',
-          height: 'calc(100dvh - var(--la-header-bar-height, 0px) - 2 * var(--la-page-vpadding, 1.5rem))',
+          top: 0,
+          margin: 'calc(-1 * var(--la-page-vpadding, 1.5rem)) calc(-1 * var(--la-page-hpadding, 1.5rem)) calc(-1 * var(--la-page-vpadding, 1.5rem)) 0',
+          height: 'calc(100dvh - var(--la-header-bar-height, 0px))',
         }}
       />
     </div>
@@ -61,15 +62,6 @@ export function FilesPage() {
         app-id={appId}
         file-id={appId && identifier ? `${appId}:${identifier}` : undefined}
       />
-    </SectionLayout>
-  );
-}
-
-/** `#/oeffentliche-seiten` (O6): the list of public pages; `#/verwaltung/oeffentliche-seiten` stays the admin page behind „Verwalten“ (B5). */
-export function PublicPagesPage() {
-  return (
-    <SectionLayout>
-      <la-public-pages-page-widget className={PAGE_CLASS} appgroup-id={APPGROUP_ID} />
     </SectionLayout>
   );
 }

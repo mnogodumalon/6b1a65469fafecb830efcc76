@@ -1,7 +1,7 @@
 import '@/lib/sentry';
 import '@/lib/stale-bundle';
 import { Fragment, lazy, Suspense, useEffect, useState } from 'react';
-import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { locale, onLocaleChange, syncProfileLocale, t } from '@/i18n';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { ErrorBusProvider } from '@/components/ErrorBus';
@@ -21,7 +21,6 @@ const AppMap = lazy(() => import('@/pages/AppMap'));
 // Workbench sections (PLAN C2, O6): ReWe page widget + la-dock, the Klar elements come from the embeds.
 const ToolsPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.ToolsPage })));
 const FilesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.FilesPage })));
-const PublicPagesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.PublicPagesPage })));
 // <custom:imports>
 import { DashboardSkeleton } from '@/components/DashboardStates';
 const IntentUmfrageAnlegenPage = lazy(() => import('@/pages/intents/UmfrageAnlegenPage'));
@@ -119,7 +118,8 @@ export default function App() {
                 <Route path="werkzeuge/:appId/:identifier/:tab" element={<ToolsPage />} />
                 <Route path="dateien" element={<FilesPage />} />
                 <Route path="dateien/:appId/:identifier" element={<FilesPage />} />
-                <Route path="oeffentliche-seiten" element={<PublicPagesPage />} />
+                {/* the list page only led to the admin page; old links land there */}
+                <Route path="oeffentliche-seiten" element={<Navigate to="/verwaltung/oeffentliche-seiten" replace />} />
                 {/* <custom:routes> */}
                 <Route path="intents/umfrage-anlegen" element={<Suspense fallback={<DashboardSkeleton />}><IntentUmfrageAnlegenPage /></Suspense>} />
                 <Route path="intents/umfrage-abschliessen" element={<Suspense fallback={<DashboardSkeleton />}><IntentUmfrageAbschliessenPage /></Suspense>} />

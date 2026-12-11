@@ -14,11 +14,11 @@ const APPGROUP_ID = '6b1a65469fafecb830efcc76';
 
 const IS_EMBED = new URLSearchParams(window.location.search).has('embed') || window.navigator.userAgent.startsWith('LivingAppsMobile');
 
-// Workbench nav row → the first path segment it stands for (routes in App.tsx).
+// Workbench nav row → the route it stands for, with its subroutes (routes in App.tsx).
 const WORKBENCH_ROWS: ReadonlyArray<readonly [string, string]> = [
   ['la-klar-files-nav', 'dateien'],
   ['la-klar-tools-nav', 'werkzeuge'],
-  ['la-klar-public-pages-nav', 'oeffentliche-seiten'],
+  ['la-klar-public-pages-nav', 'verwaltung/oeffentliche-seiten'],
 ];
 
 export function Layout() {
@@ -91,10 +91,10 @@ export function Layout() {
   // it — the same rule as the platform shell, which has a content widget for
   // it; here Layout is the host. Imperative (toggleAttribute) like the shell:
   // the rows are custom elements of the embeds, not React's.
-  const section = location.pathname.split('/')[1] ?? '';
+  const section = location.pathname.replace(/^\/+/, '');
   useEffect(() => {
     for (const [tag, path] of WORKBENCH_ROWS) {
-      for (const el of document.querySelectorAll(tag)) el.toggleAttribute('active', section === path);
+      for (const el of document.querySelectorAll(tag)) el.toggleAttribute('active', section === path || section.startsWith(`${path}/`));
     }
   }, [section]);
 
@@ -211,9 +211,9 @@ export function Layout() {
       {/* center = eigener Scroll-Container (min-h-0 + overflow-y-auto, wie
           <main> auf den Plattform-Seiten); der Drawer links bleibt stehen. */}
       <div className="[grid-area:center] min-w-0 min-h-0 overflow-y-auto">
-        {/* --la-page-vpadding = the vertical padding; the workbench pages'
-            sticky dock (WorkbenchPage.tsx) keeps that distance, as in the shell. */}
-        <main className={`max-w-screen-2xl ${IS_EMBED ? "p-2 lg:p-4 [--la-page-vpadding:0.5rem] lg:[--la-page-vpadding:1rem]" : "p-6 lg:p-8 [--la-page-vpadding:1.5rem] lg:[--la-page-vpadding:2rem]"}`}>
+        {/* --la-page-vpadding / --la-page-hpadding = the padding; the workbench
+            pages' dock (WorkbenchPage.tsx) cancels it to sit flush, as in the shell. */}
+        <main className={`max-w-screen-2xl ${IS_EMBED ? "p-2 lg:p-4 [--la-page-vpadding:0.5rem] lg:[--la-page-vpadding:1rem] [--la-page-hpadding:0.5rem] lg:[--la-page-hpadding:1rem]" : "p-6 lg:p-8 [--la-page-vpadding:1.5rem] lg:[--la-page-vpadding:2rem] [--la-page-hpadding:1.5rem] lg:[--la-page-hpadding:2rem]"}`}>
           {authError ? (
             <div className="flex flex-col items-center justify-center py-24 gap-4">
               <div className="w-12 h-12 rounded-2xl bg-destructive/10 flex items-center justify-center">

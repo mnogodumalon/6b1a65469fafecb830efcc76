@@ -458,6 +458,13 @@
 .dark [class~="text-black"] {
   color: var(--scheme-black-text);
 }
+/* The loading skeleton (shadcn's `bg-accent`) is nearly invisible in light (#fff4ee on #f9f8f7) but in dark the
+ * accent is a saturated orange-brown (#9e3300, 2.3:1) — a reload flashed it (Denys 10.12.2026). In dark it takes
+ * the muted ground (klar: color-background-default-tertiary), quiet as in light and still seen as loading.
+ * Unlayered on purpose: it must win over the `bg-accent` utility. */
+.dark [data-slot="skeleton"] {
+  background-color: var(--muted);
+}
 /* Native controls, scrollbars and the widgets' own detection follow the same
  * verdict: the platform writes `color-scheme: dark` (or `light dark`) inline on
  * <html>; where this document is NOT dark — a public page opened with a dark
